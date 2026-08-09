@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Asosiy sahifa</title>
+</head>
+<body>
+<a href="/">Home</a>
+<h1>Kategoriyalar</h1>
+<ul>
+    {% for category in categories %}
+        <li><a href="{% url 'books_by_category' category.id %}">{{ category.name }}</a></li>
+    {% endfor %}
+</ul>
+
+<h1>Productlar</h1>
+<ul>
+    {% for product in products %}
+        <li>
+            <a href="/product/{{ product.id }}/">
+                {{ product.name }} — {{ product.category.name }} — {{ product.price }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>
