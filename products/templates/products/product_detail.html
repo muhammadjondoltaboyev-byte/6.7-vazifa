@@ -1,16 +1,58 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
     <meta charset="UTF-8">
-    <title>Product haqida</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barcha productlar</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
 
-<h1>{{ product.name }}</h1>
-<p>Kategoriya: {{ product.category.name }}</p>
-<p>Narxi: {{ product.price }}</p>
+<header class="site-header">
+    <h1>Do'kon katalogi</h1>
+</header>
 
-<a href="/">Orqaga qaytish</a>
+<div class="container">
 
+    <div class="category-filter">
+        <a href="{% url 'home' %}" class="{% if not selected_category %}active{% endif %}">Barchasi</a>
+        {% for category in categories %}
+            <a href="{% url 'home' %}?category={{ category.id }}"
+               class="{% if selected_category == category.id %}active{% endif %}">
+                {{ category.name }}
+            </a>
+        {% endfor %}
+    </div>
+
+    {% if products %}
+        <div class="product-grid">
+            {% for product in products %}
+                <div class="product-card">
+                    <a href="{% url 'product_detail' product.id %}">
+                        {% if product.image %}
+                            <img class="thumb" src="{{ product.image.url }}" alt="{{ product.name }}"
+                                 data-fallback="https://placehold.co/400x300?text=Rasm+yo%27q">
+                        {% else %}
+                            <img class="thumb" src="https://placehold.co/400x300?text=Rasm+yo%27q" alt="Rasm mavjud emas">
+                        {% endif %}
+                        <div class="info">
+                            <span class="category-tag">{{ product.category.name }}</span>
+                            <h3>{{ product.name }}</h3>
+                            <div class="price">{{ product.price }} </div>
+                        </div>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>Bu kategoriyada hozircha product mavjud emas.</p>
+        </div>
+    {% endif %}
+
+</div>
+
+<script src="{% static 'js/script.js' %}"></script>
 </body>
 </html>

@@ -3,23 +3,21 @@ from .models import Category, Product
 
 
 def home(request):
+    category_id = request.GET.get('category')
     categories = Category.objects.all()
-    products = Product.objects.all()
-    return render(request, 'product/home.html', {'categories': categories, 'products': products})
 
+    if category_id:
+        products = Product.objects.filter(category_id=category_id)
+    else:
+        products = Product.objects.all()
 
-def books_by_category(request, category_id):
-    categories = Category.objects.all()
-    books = Product.objects.filter(category_id= category_id)
-    context = {
-        "products": books,
-        "categories": categories
-    }
-    return render(request, "product/home.html", context)
-
-
+    return render(request, 'products/home.html', {
+        'categories': categories,
+        'products': products,
+        'selected_category': int(category_id) if category_id else None,
+    })
 
 
 def product_detail(request, product_id):
     product = get_object_or_404(Product, id=product_id)
-    return render(request, 'product/product_detail.html', {'product': product})
+    return render(request, 'products/product_detail.html', {'product': product})
